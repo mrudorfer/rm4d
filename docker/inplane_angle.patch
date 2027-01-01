@@ -1,0 +1,13 @@
+--- a/rm4d/zacharias_map.py
++++ b/rm4d/zacharias_map.py
+@@ -206,8 +206,8 @@
+         ])
+         # project x-axis onto xy plane
+         x_hat = rot @ p_xy @ np.linalg.inv(rot) @ x_axis
+-        beta = np.arccos(np.clip(np.dot(x_hat / np.linalg.norm(x_hat), rot[:3, 0]), -1, 1))
+-        idx = int(np.floor(beta / self.in_plane_res + 0.5))
++        beta = np.arctan2(np.dot(x_hat, rot[:3, 1]), np.dot(x_hat, rot[:3, 0])) % (2 * np.pi)
++        idx = int(np.floor(beta / self.in_plane_res + 0.5)) % self.n_bins_in_plane
+         if idx < 0:
+             raise IndexError(f'in-plane rot index < 0 -- {np.rad2deg(beta)} deg')
+         if idx >= self.n_bins_in_plane:
